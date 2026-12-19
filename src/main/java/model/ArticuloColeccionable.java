@@ -1,5 +1,7 @@
 package model;
 
+import view.ConfigDialog;
+
 /**
  * Author: Josue Francis Sayritupac Izquierdo
  * Email: a25josuesi@iesantonlosada.gal
@@ -36,8 +38,8 @@ public class ArticuloColeccionable extends Producto{
      */
     @Override
     public double calcularPrecioSugerido(){
-        double precioConFactores = this.precioBase * rareza.getMultiplicador() * tamano.getMultiplicador() * demanda.getMultiplicador();
-        return precioConFactores + this.envioProporcional;
+        double costoTotalUsd = this.precioBase + ConfigDialog.feeJpfans + this.envioProporcional;
+        return Math.ceil(costoTotalUsd * ConfigDialog.tipoCambio);
     }
 
     public Rareza getRareza() {

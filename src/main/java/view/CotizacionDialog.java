@@ -30,7 +30,7 @@ public class CotizacionDialog extends JDialog {
         JPanel panelNorte = new JPanel(new FlowLayout(FlowLayout.LEFT, 20, 15));
         panelNorte.setBackground(new Color(240, 245, 250));
 
-        JLabel lblEnvio = new JLabel("Costo de Envío del Lote Total (S/):");
+        JLabel lblEnvio = new JLabel("Costo de Envío del Lote Total (USD $):");
         lblEnvio.setFont(new Font("Arial", Font.BOLD, 14));
         txtEnvioGlobal = new JTextField("0.00", 10);
         txtEnvioGlobal.setFont(new Font("Arial", Font.BOLD, 14));
@@ -141,7 +141,7 @@ public class CotizacionDialog extends JDialog {
 
             add(new JLabel("Producto:"));
             add(txtNombre);
-            add(new JLabel("Precio Base:"));
+            add(new JLabel("Precio Base (USD $):"));
             add(txtPrecio);
             add(cbRareza);
             add(cbTamano);

@@ -16,7 +16,7 @@ import java.util.List;
 public class ArticuloDAO {
 
     public boolean existeArticulo(String nombre) {
-        String sql = "SELECT COUNT(*) FROM stock_chiikawa WHERE LOWER(nombre) = LOWER(?)";
+        String sql = "SELECT COUNT(*) FROM stock_store WHERE LOWER(nombre) = LOWER(?)";
 
         try (Connection conn = ConexionDB.getConexion();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -34,7 +34,7 @@ public class ArticuloDAO {
     }
 
     public boolean guardarArticulo(ArticuloColeccionable articulo) {
-        String sql = "INSERT INTO stock_chiikawa (nombre, precio_base, envio_proporcional, rareza_id, tamano_id, demanda_id) VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO stock_store (nombre, precio_base, envio_proporcional, rareza_id, tamano_id, demanda_id) VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection conn = ConexionDB.getConexion();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -57,7 +57,7 @@ public class ArticuloDAO {
 
     public List<ArticuloColeccionable> obtenerTodosLosArticulos() {
         List<ArticuloColeccionable> lista = new ArrayList<>();
-        String sql = "SELECT id, nombre, precio_base, envio_proporcional, rareza_id, tamano_id, demanda_id FROM stock_chiikawa";
+        String sql = "SELECT id, nombre, precio_base, envio_proporcional, rareza_id, tamano_id, demanda_id FROM stock_store";
 
         try (Connection conn = ConexionDB.getConexion();
              PreparedStatement pstmt = conn.prepareStatement(sql);
@@ -85,7 +85,7 @@ public class ArticuloDAO {
     }
 
     public boolean eliminarArticuloPorId(int id) {
-        String sql = "DELETE FROM stock_chiikawa WHERE id = ?";
+        String sql = "DELETE FROM stock_store WHERE id = ?";
 
         try (Connection conn = ConexionDB.getConexion();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {

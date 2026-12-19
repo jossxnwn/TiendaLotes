@@ -44,7 +44,7 @@ public class TPVFrame extends JFrame {
     private final DecimalFormat formatoPrecio = new DecimalFormat("0.00", new DecimalFormatSymbols(Locale.US));
 
     public TPVFrame() {
-        setTitle("Punto de Venta - Chiikawa Store");
+        setTitle("Punto de Venta - Tienda");
         setSize(1100, 750);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
@@ -59,7 +59,7 @@ public class TPVFrame extends JFrame {
         btnEliminarFila.setBackground(new Color(255, 150, 150));
         panelIzquierdo.add(btnEliminarFila, BorderLayout.NORTH);
 
-        String[] columnas = {"Cant.", "Artículo", "Precio"};
+        String[] columnas = {"Cant.", "Artículo", "Precio (S/)"};
         modeloTabla = new DefaultTableModel(null, columnas);
         tablaFactura = new JTable(modeloTabla);
         panelIzquierdo.add(new JScrollPane(tablaFactura), BorderLayout.CENTER);
@@ -167,8 +167,8 @@ public class TPVFrame extends JFrame {
             JComboBox<Demanda> comboDemanda = new JComboBox<>(Demanda.values());
 
             panelAdd.add(new JLabel("Nombre del Peluche:")); panelAdd.add(txtNombre);
-            panelAdd.add(new JLabel("Precio Base (S/):"));   panelAdd.add(txtPrecio);
-            panelAdd.add(new JLabel("Envío Lote (S/):"));    panelAdd.add(txtEnvio);
+            panelAdd.add(new JLabel("Precio Base (USD $):")); panelAdd.add(txtPrecio);
+            panelAdd.add(new JLabel("Envío Lote (USD $):"));  panelAdd.add(txtEnvio);
             panelAdd.add(new JLabel("Rareza:"));             panelAdd.add(comboRareza);
             panelAdd.add(new JLabel("Tamaño:"));             panelAdd.add(comboTamano);
             panelAdd.add(new JLabel("Demanda:"));            panelAdd.add(comboDemanda);
@@ -357,7 +357,7 @@ public class TPVFrame extends JFrame {
             documento.open();
 
             com.itextpdf.text.Font fuenteTitulo = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 18);
-            Paragraph titulo = new Paragraph("CHIIKAWA STORE", fuenteTitulo);
+            Paragraph titulo = new Paragraph("TIENDA", fuenteTitulo);
             titulo.setAlignment(Element.ALIGN_CENTER);
             documento.add(titulo);
 
@@ -387,7 +387,7 @@ public class TPVFrame extends JFrame {
             textoTotal.setAlignment(Element.ALIGN_RIGHT);
             documento.add(textoTotal);
 
-            Paragraph despedida = new Paragraph("\n¡Gracias por tu compra en Chiikawa Store!");
+            Paragraph despedida = new Paragraph("\n¡Gracias por tu compra!");
             despedida.setAlignment(Element.ALIGN_CENTER);
             documento.add(despedida);
 

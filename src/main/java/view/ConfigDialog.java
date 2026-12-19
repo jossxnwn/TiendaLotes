@@ -8,21 +8,26 @@ import java.awt.*;
 public class ConfigDialog extends JDialog {
 
     public static String impresoraSeleccionada = "Ninguna (Solo guardar PDF)";
+    public static double tipoCambio = 3.647;
+    public static double feeJpfans = 5.0;
 
     public ConfigDialog(JFrame parent) {
         super(parent, "Configuración del Sistema", true);
-        setSize(400, 200);
+        setSize(450, 250);
         setLocationRelativeTo(parent);
         setLayout(new BorderLayout());
         getContentPane().setBackground(Color.WHITE);
 
-        JPanel panelCentral = new JPanel(new GridLayout(3, 1, 10, 10));
+        JPanel panelCentral = new JPanel(new GridLayout(3, 2, 10, 10));
         panelCentral.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         panelCentral.setBackground(Color.WHITE);
 
-        JLabel lblInfo = new JLabel("Selecciona la impresora para emitir boletas:");
-        lblInfo.setFont(new Font("Arial", Font.BOLD, 14));
-        panelCentral.add(lblInfo);
+        JTextField txtTipoCambio = new JTextField(String.valueOf(tipoCambio));
+        JTextField txtFeeJpfans = new JTextField(String.valueOf(feeJpfans));
+        panelCentral.add(new JLabel("Tipo de cambio (S/ por USD):"));
+        panelCentral.add(txtTipoCambio);
+        panelCentral.add(new JLabel("Fee JPFans (USD):"));
+        panelCentral.add(txtFeeJpfans);
 
         JComboBox<String> comboImpresoras = new JComboBox<>();
         comboImpresoras.addItem("Ninguna (Solo guardar PDF)");
@@ -33,14 +38,35 @@ public class ConfigDialog extends JDialog {
         }
 
         comboImpresoras.setSelectedItem(impresoraSeleccionada);
+        panelCentral.add(new JLabel("Impresora para emitir boletas:"));
         panelCentral.add(comboImpresoras);
 
         JButton btnGuardar = new JButton("Guardar Configuración");
         btnGuardar.setBackground(new Color(200, 255, 200));
 
         btnGuardar.addActionListener(e -> {
+            double nuevoTipoCambio;
+            double nuevoFeeJpfans;
+            try {
+                nuevoTipoCambio = Double.parseDouble(txtTipoCambio.getText().replace(",", ".").trim());
+                nuevoFeeJpfans = Double.parseDouble(txtFeeJpfans.getText().replace(",", ".").trim());
+                if (!Double.isFinite(nuevoTipoCambio) || !Double.isFinite(nuevoFeeJpfans)) {
+                    throw new NumberFormatException();
+                }
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "El tipo de cambio y el fee deben ser números válidos.",
+                        "Error de Formato",
+                        JOptionPane.ERROR_MESSAGE
+                );
+                return;
+            }
+
+            tipoCambio = nuevoTipoCambio;
+            feeJpfans = nuevoFeeJpfans;
             impresoraSeleccionada = comboImpresoras.getSelectedItem().toString();
-            JOptionPane.showMessageDialog(this, "Impresora configurada correctamente:\n" + impresoraSeleccionada);
+            JOptionPane.showMessageDialog(this, "Configuración guardada correctamente.");
             this.dispose();
         });
 

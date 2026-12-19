@@ -10,7 +10,7 @@ public class LoginFrame extends JFrame {
     private final JButton btnEntrar;
 
     public LoginFrame() {
-        setTitle("Sistema de Inventario - Chiikawa");
+        setTitle("Sistema de Inventario - Tienda");
         setSize(350, 200);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
